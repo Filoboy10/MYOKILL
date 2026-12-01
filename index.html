@@ -166,9 +166,23 @@
         .show-row:hover .show-text {
             color: #FF007F;
         }
+
+        /* Canvas de nieve sutil navideña */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-[#FF007F] selection:text-white">
+
+    <!-- Efecto de nieve sutil -->
+    <canvas id="snow-canvas"></canvas>
 
     <audio id="bg-audio"></audio>
 
@@ -227,9 +241,21 @@
 
         <div class="container mx-auto px-6 text-center z-10 relative flex flex-col items-center">
             
-            <!-- LOGO PRINCIPAL (Limpio y Blanco) -->
-            <div data-aos="zoom-in" data-aos-duration="1000" class="mb-8">
-                <img src="Logo_White.png" alt="MYŌ KILL Official Logo" class="w-64 md:w-96 h-auto mx-auto object-contain drop-shadow-[0_0_15px_rgba(255,0,127,0.4)]">
+            <!-- LOGO PRINCIPAL CON GORRO DE SANTA EN LA MÁSCARA -->
+            <div data-aos="zoom-in" data-aos-duration="1000" class="mb-8 relative inline-block">
+                <!-- Gorro de Santa SVG posicionado sobre la máscara izquierda -->
+                <svg class="w-16 h-16 md:w-24 md:h-24 absolute -top-6 -left-3 md:-top-9 md:-left-4 z-20 -rotate-12 drop-shadow-[0_4px_6px_rgba(0,0,0,0.8)] pointer-events-none" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Cuerpo rojo del gorro -->
+                    <path d="M22 72 C22 40, 48 18, 82 28 C72 42, 68 58, 72 72 Z" fill="#E53E3E" stroke="#111" stroke-width="3"/>
+                    <!-- Doblez hacia la punta -->
+                    <path d="M78 27 C88 32, 92 46, 86 56 C78 52, 74 42, 78 27 Z" fill="#C53030" stroke="#111" stroke-width="2"/>
+                    <!-- Pompón blanco -->
+                    <circle cx="86" cy="58" r="9" fill="#FCFCFC" stroke="#111" stroke-width="2.5"/>
+                    <!-- Borde blanco peludo -->
+                    <rect x="16" y="66" width="60" height="14" rx="7" fill="#FCFCFC" stroke="#111" stroke-width="3"/>
+                </svg>
+
+                <img src="Logo_White.png" alt="MYŌ KILL Official Logo" class="w-64 md:w-96 h-auto mx-auto object-contain drop-shadow-[0_0_15px_rgba(255,0,127,0.4)] relative z-10">
             </div>
 
             <!-- EP PROMO -->
@@ -269,64 +295,53 @@
                 </p>
             </div>
 
-            <!-- LISTA DE SHOWS ESTILO BLINK-182 (NOVIEMBRE) -->
+            <!-- LISTA DE SHOWS ESTILO BLINK-182 (DICIEMBRE) -->
             <div data-aos="fade-up" data-aos-delay="250" class="mb-12 w-full max-w-2xl mx-auto flex flex-col">
-                <h3 class="text-3xl md:text-4xl font-black uppercase text-white tracking-widest mb-6 border-b-2 border-[#FF007F] pb-2 text-left">Próximos Shows</h3>
+                <div class="flex items-center justify-between border-b-2 border-[#FF007F] pb-2 mb-6">
+                    <h3 class="text-3xl md:text-4xl font-black uppercase text-white tracking-widest text-left">Próximos Shows</h3>
+                    <span class="text-xs font-black uppercase tracking-widest bg-[#E53E3E] text-white px-3 py-1 rounded-full border border-white">Edición Navideña 🎄</span>
+                </div>
                 
                 <div class="w-full flex flex-col bg-[#111] border-2 border-white rounded-2xl shadow-[8px_8px_0px_#FF007F] overflow-hidden text-left">
                     
-                    <!-- Fila 1: 04 Nov -->
+                    <!-- Fila 1: 18 Dic -->
                     <div class="show-row flex justify-between items-center px-4 py-5 md:px-8 md:py-6">
                         <div class="flex items-center gap-4 md:gap-8">
                             <div class="text-[#FF007F] font-black text-center leading-none">
-                                <span class="block text-sm md:text-base">NOV</span>
-                                <span class="block text-2xl md:text-3xl">04</span>
+                                <span class="block text-sm md:text-base">DIC</span>
+                                <span class="block text-2xl md:text-3xl">18</span>
                             </div>
                             <div class="show-text font-bold tracking-widest uppercase">
-                                <span class="block text-sm md:text-lg text-white">THE ISLAND BAR AND RESTAURANT</span>
-                                <span class="block text-[10px] md:text-xs text-gray-400">AGUADA • 8:00 PM</span>
+                                <span class="block text-sm md:text-lg text-white">BRASAS</span>
+                                <span class="block text-[10px] md:text-xs text-gray-400">SAN SEBASTIÁN • 9:00 PM</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Fila 2: 06 Nov -->
+                    <!-- Fila 2: 19 Dic -->
                     <div class="show-row flex justify-between items-center px-4 py-5 md:px-8 md:py-6">
                         <div class="flex items-center gap-4 md:gap-8">
                             <div class="text-[#FF007F] font-black text-center leading-none">
-                                <span class="block text-sm md:text-base">NOV</span>
-                                <span class="block text-2xl md:text-3xl">06</span>
+                                <span class="block text-sm md:text-base">DIC</span>
+                                <span class="block text-2xl md:text-3xl">19</span>
                             </div>
                             <div class="show-text font-bold tracking-widest uppercase">
-                                <span class="block text-sm md:text-lg text-white">CHUMLEY'S PUERTO RICO</span>
-                                <span class="block text-[10px] md:text-xs text-gray-400">CAMUY • 9:00 PM</span>
+                                <span class="block text-sm md:text-lg text-white">ROCK HOUSE</span>
+                                <span class="block text-[10px] md:text-xs text-gray-400">LEVITTOWN • 9:00 PM</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Fila 3: 14 Nov -->
+                    <!-- Fila 3: 26 Dic -->
                     <div class="show-row flex justify-between items-center px-4 py-5 md:px-8 md:py-6">
                         <div class="flex items-center gap-4 md:gap-8">
                             <div class="text-[#FF007F] font-black text-center leading-none">
-                                <span class="block text-sm md:text-base">NOV</span>
-                                <span class="block text-2xl md:text-3xl">14</span>
+                                <span class="block text-sm md:text-base">DIC</span>
+                                <span class="block text-2xl md:text-3xl text-[#E53E3E]">26</span>
                             </div>
                             <div class="show-text font-bold tracking-widest uppercase">
-                                <span class="block text-sm md:text-lg text-white">HANDLEBAR PR</span>
-                                <span class="block text-[10px] md:text-xs text-gray-400">SAN JUAN • 9:00 PM</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Fila 4: 21 Nov -->
-                    <div class="show-row flex justify-between items-center px-4 py-5 md:px-8 md:py-6">
-                        <div class="flex items-center gap-4 md:gap-8">
-                            <div class="text-[#FF007F] font-black text-center leading-none">
-                                <span class="block text-sm md:text-base">NOV</span>
-                                <span class="block text-2xl md:text-3xl">21</span>
-                            </div>
-                            <div class="show-text font-bold tracking-widest uppercase">
-                                <span class="block text-sm md:text-lg text-white">JUKEO LOUNGE (LA FARRA)</span>
-                                <span class="block text-[10px] md:text-xs text-gray-400">AGUADILLA • 9:00 PM</span>
+                                <span class="block text-sm md:text-lg text-white">THE ISLAND BAR</span>
+                                <span class="block text-[10px] md:text-xs text-gray-400">AGUADA • HORA POR DEFINIR</span>
                             </div>
                         </div>
                     </div>
@@ -603,6 +618,47 @@
                     btn.querySelector('i').classList.add('fa-bars');
                 });
             });
+        }
+
+        /* EFECTO DE NIEVE NAVIDEÑA SUTIL */
+        const canvas = document.getElementById('snow-canvas');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const flakes = Array.from({ length: 45 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.5 + 1,
+                d: Math.random() * 1 + 0.5,
+                color: Math.random() > 0.8 ? 'rgba(255, 0, 127, 0.4)' : 'rgba(255, 255, 255, 0.35)'
+            }));
+
+            function drawSnow() {
+                ctx.clearRect(0, 0, width, height);
+                flakes.forEach(f => {
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = f.color;
+                    ctx.fill();
+
+                    f.y += f.d;
+                    f.x += Math.sin(f.y * 0.01) * 0.4;
+
+                    if (f.y > height) {
+                        f.y = -5;
+                        f.x = Math.random() * width;
+                    }
+                });
+                requestAnimationFrame(drawSnow);
+            }
+            drawSnow();
         }
     </script>
 </body>
